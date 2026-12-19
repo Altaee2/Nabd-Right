@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نبض الجامعة - منصة موحدة لتوثيق الملاحظات الجامعية ومتابعتها">
+    <title>نبض الجامعة | Nabd Al-Jamea</title>
+
+    <!-- خط Cairo من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة AOS لتأثيرات الحركة عند التمرير -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ================= إعدادات عامة ================= */
+        
+         :root {
+            --primary-color: #1e3c72;
+            --secondary-color: #2a5298;
+            --accent-color: #ffd700;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ================= القسم الرئيسي (Hero Section) ================= */
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px 120px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero .slogan {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .hero .slogan span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background-color: #ffea00;
+        }
+        /* ================= العناوين المشتركة ================= */
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        /* ================= قسم المميزات (جديد) ================= */
+        
+        .features-section {
+            padding: 60px 20px 80px;
+            text-align: center;
+            margin-top: -60px;
+            /* لسحب القسم للأعلى قليلاً تحت الـ Hero */
+            position: relative;
+            z-index: 10;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 60, 114, 0.15);
+        }
+        
+        .feature-card .icon-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.2);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        /* ================= قسم فريق العمل ================= */
+        
+        .team-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(30, 60, 114, 0.15);
+        }
+        
+        .image-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: #e0e7ff;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .team-card .university {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a.telegram {
+            background-color: #0088cc;
+        }
+        
+        .social-links a.whatsapp {
+            background-color: #25d366;
+        }
+        
+        .social-links a:hover {
+            transform: scale(1.15) rotate(5deg);
+            filter: brightness(1.1);
+        }
+        /* ================= قسم الأسئلة الشائعة (جديد) ================= */
+        
+        .faq-section {
+            padding: 60px 20px 100px;
+            text-align: center;
+            background-color: #f1f4f8;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: right;
+        }
+        
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .faq-item summary {
+            padding: 20px 25px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq-item summary::after {
+            content: '\f107';
+            /* أيقونة السهم للأسفل من Font Awesome */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            color: var(--accent-color);
+        }
+        
+        .faq-item[open] summary::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item[open] summary {
+            background-color: rgba(30, 60, 114, 0.03);
+        }
+        
+        .faq-item p {
+            padding: 0 25px 25px;
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            border-top: 1px solid #eee;
+            margin-top: 5px;
+            padding-top: 15px;
+        }
+        /* ================= التذييل (Footer) ================= */
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer .rights {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        footer .rights a {
+            color: var(--accent-color);
+            transition: color 0.3s;
+            margin: 0 5px;
+        }
+        
+        footer .rights a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        footer .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        /* ================= التجاوب مع الشاشات الصغيرة ================= */
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .slogan {
+                font-size: 1.2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .cta-button {
+                padding: 14px 35px;
+                font-size: 1.1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .features-section {
+                margin-top: -40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- القسم الرئيسي -->
+    <header class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>نبض الجامعة</h1>
+            <div class="slogan">
+                <span>صوتك يصنع فرقاً.</span>
+                <span>جامعتك تستحق الأفضل.</span>
+            </div>
+            <p>
+                منصة موحدة لتوثيق الملاحظات الجامعية ومتابعتها، وتحويلها إلى بيانات تساعد على تحسين الخدمات.
+            </p>
+            <a href="https://nabd.free.nf/" target="_blank" class="cta-button">
+                <i class="fas fa-external-link-alt"></i> ادخل للموقع واكتشف المميزات
+            </a>
+        </div>
+    </header>
+
+    <!-- قسم المميزات (جديد) -->
+    <section class="features-section">
+        <h2 class="section-title" data-aos="fade-up">لماذا نبض الجامعة؟</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="icon-box"><i class="fas fa-bullhorn"></i></div>
+                <h3>توثيق فوري</h3>
+                <p>أرسل ملاحظتك بكل سهولة وسرية تامة لضمان وصول صوتك إلى الجهات المعنية.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                <h3>بيانات حقيقية</h3>
+                <p>نحول الملاحظات العشوائية إلى إحصائيات وبيانات دقيقة تخدم تطوير الواقع الجامعي.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-box"><i class="fas fa-handshake"></i></div>
+                <h3>جسر تواصل</h3>
+                <p>نربط الطلبة بإدارة الجامعة بشكل حضاري وفعّال لإيجاد حلول عملية ومستدامة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فريق العمل -->
+    <section class="team-section">
+        <h2 class="section-title" data-aos="fade-up">فريق تطوير المشروع</h2>
+
+        <div class="team-grid">
+            <!-- العضو الأول -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="image-placeholder">
+                    <img src="Ali.jpg" alt="علي فرحان عباس">
+                </div>
+                <h3>علي فرحان عباس</h3>
+                <div class="university"><i class="fas fa-university"></i> جامعة القادسية</div>
+                <div class="social-links">
+                    <a href="https://t.me/altaee_z" target="_blank" class="telegram" title="تلكرام"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://wa.me/g_30_j?s=t" target="_blank" class="whatsapp" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- العضو الثاني -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="image-placeholder">
+                    <img src="https://via.placeholder.com/150/e0e7ff/1e3c72?text=سجاد" alt="سجاد محمد ربح">
+                </div>
+                <h3>سجاد محمد ربح</h3>
+                <div class="university"><i class="fas fa-university"></i> جامعة المستقبل</div>
+                <div class="social-links">
+                    <a href="https://t.me/ssr_s7" target="_blank" class="telegram" title="تلكرام"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://wa.me/s_1_i?s=t" target="_blank" class="whatsapp" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- العضو الثالث -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="image-placeholder">
+                    <img src="hussain.jpg" alt="حسين منتظر محسن">
+                </div>
+                <h3>حسين منتظر محسن</h3>
+                <div class="university"><i class="fas fa-university"></i> جامعة الفرات الاوسط التقنية بابل</div>
+                <div class="social-links">
+                    <a href="https://t.me/i_qq_q" target="_blank" class="telegram" title="تلكرام"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://wa.me/NNHI?s=t" target="_blank" class="whatsapp" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة (جديد) -->
+    <section class="faq-section">
+        <h2 class="section-title" data-aos="fade-up">الأسئلة الشائعة</h2>
+        <div class="faq-container">
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                <summary>كيف يمكنني إرسال ملاحظة؟</summary>
+                <p>ببساطة، ادخل إلى منصتنا عبر الرابط المخصص، املأ نموذج الملاحظة بموضوع واضح وتفاصيل دقيقة، وسنقوم بمتابعتها فوراً مع الجهات المعنية.</p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                <summary>هل هويتي محفوظة وسرية؟</summary>
+                <p>نعم، نحن نضمن سرية تامة لبياناتك. يمكنك إرسال الملاحظات بشكل مجهول إذا رغبت في ذلك، هدفنا الأساسي هو إيجاد الحل وليس الكشف عن الهوية.</p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                <summary>ماذا يحدث بعد إرسال الملاحظة؟</summary>
+                <p>يتم توثيق الملاحظة في قاعدة بياناتنا، تحويلها إلى إحصائيات قابلة للقياس، ومتابعتها بشكل دوري مع إدارة الجامعة حتى يتم إيجاد حل مناسب ومستدام.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- التذييل: الحقوق -->
+    <footer>
+        <div class="copyright">
+            جميع الحقوق محفوظة &copy; 2026 نبض الجامعة
+        </div>
+    </footer>
+
+    <!-- تفعيل مكتبة AOS للحركة عند التمرير -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800, // مدة الحركة بالميلي ثانية
+            once: true, // تشغيل الحركة مرة واحدة فقط عند النزول
+            offset: 100 // المسافة قبل بدء الحركة
+        });
+    </script>
+
+</body>
+
+</html>
